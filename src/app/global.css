@@ -1,0 +1,35 @@
+@keyframes logo-in {
+  0% { opacity: 0; transform: scale(0.2) rotate(-200deg); }
+  70% { transform: scale(1.12) rotate(10deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes letter-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes logo-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.logo-mark {
+  animation: logo-in 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards,
+             logo-float 3s ease-in-out 1.5s infinite;
+  transition: transform 0.7s ease;
+}
+
+.logo:hover .logo-mark {
+  transform: rotate(360deg) scale(1.08);
+}
+
+.logo-letter {
+  display: inline-block;
+  animation: letter-in 0.5s ease backwards;
+  transition: transform 0.25s ease;
+}
+
+.logo:hover .logo-letter {
+  transform: translateY(-3px);
+}
