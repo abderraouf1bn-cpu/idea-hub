@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { rateLimit } from "@/lib/rateLimit";
 import { requireUser, handleError, parseId } from "@/lib/guards";
 import { addComment, listComments } from "@/services/comments";
 
@@ -20,6 +21,7 @@ export async function GET(_req: Request, { params }: Ctx) {
 export async function POST(req: Request, { params }: Ctx) {
   try {
     const user = await requireUser();
+    rateLimit("comment:" + user.id, 20, 60 * 1000);
     const id = parseId((await params).id);
     const parsed = schema.safeParse(await req.json().catch(() => null));
     if (!parsed.success) {

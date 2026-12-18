@@ -3,10 +3,12 @@ import { createMember } from "@/services/users";
 import { createSession } from "@/lib/auth";
 import { handleError } from "@/lib/guards";
 import { getFile, saveAvatar, deleteAvatar } from "@/lib/avatars";
+import { rateLimit, clientIp } from "@/lib/rateLimit";
 
 export async function POST(req: Request) {
   let avatarUrl: string | null = null;
   try {
+    rateLimit("signup:ip:" + clientIp(req), 5, 60 * 60 * 1000);
     const form = await req.formData();
     const field = (k: string) => String(form.get(k) ?? "");
 

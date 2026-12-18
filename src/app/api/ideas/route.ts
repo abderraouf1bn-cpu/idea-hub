@@ -1,4 +1,5 @@
 import { ideaSchema, CATEGORIES } from "@/lib/validators";
+import { rateLimit } from "@/lib/rateLimit";
 import { requireUser, handleError } from "@/lib/guards";
 import { createIdea, listPublic } from "@/services/ideas";
 
@@ -20,6 +21,7 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   try {
     const user = await requireUser();
+    rateLimit("idea:" + user.id, 10, 60 * 60 * 1000);
     const body = await req.json().catch(() => null);
     const parsed = ideaSchema.safeParse(body);
     if (!parsed.success) {
