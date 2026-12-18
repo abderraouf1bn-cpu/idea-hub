@@ -1,4 +1,5 @@
 import AuthForm from "@/components/AuthForm";
+import { safeNext } from "@/lib/safeRedirect";
 
 export default async function LoginPage({
   searchParams,
@@ -6,6 +7,5 @@ export default async function LoginPage({
   searchParams: Promise<{ next?: string }>;
 }) {
   const { next } = await searchParams;
-  const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
-  return <AuthForm mode="login" next={safeNext} />;
+  return <AuthForm mode="login" next={safeNext(next)} />;
 }
