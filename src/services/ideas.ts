@@ -5,7 +5,7 @@ import type { Idea } from "@/types";
 const BASE = `
   SELECT i.id, i.user_id, i.title, i.description, i.category, i.status,
          i.is_featured, i.rejection_reason, i.created_at, i.published_at,
-         i.updated_at, u.username AS author,
+         i.updated_at, u.username AS author, u.full_name AS author_name, u.avatar_url AS author_avatar,
          (SELECT COUNT(*)::int FROM votes v WHERE v.idea_id = i.id) AS votes,
          (SELECT COUNT(*)::int FROM comments c WHERE c.idea_id = i.id) AS comments
   FROM ideas i

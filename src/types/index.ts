@@ -16,6 +16,7 @@ export interface SessionUser {
   id: number;
   role: Role;
 }
+
 export interface Idea {
   id: number;
   user_id: number;
@@ -29,6 +30,8 @@ export interface Idea {
   published_at: Date | null;
   updated_at: Date;
   author: string;
+  author_name: string | null;
+  author_avatar: string | null;
   votes: number;
   comments: number;
 }
